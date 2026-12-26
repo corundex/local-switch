@@ -1,0 +1,2 @@
+{ "manifest_version": 3, "name": "probe", "version": "1", "background": { "service_worker": "sw.js" },
+  "permissions": ["declarativeNetRequestWithHostAccess", "declarativeNetRequestFeedback"], "host_permissions": ["*://*/*"] }
