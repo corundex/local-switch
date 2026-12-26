@@ -297,7 +297,8 @@ const helpView = () => [h('div', { class: 'help' }, h('h2', {}, 'Help'),
   h('h3', {}, 'A local script does not load'),
   p('The page may forbid it with a content security policy: turn that off for the group. If the script tag has an ', code('integrity'), ' attribute, the replaced file is always refused.'),
   h('h3', {}, 'WebSockets'), p('Chrome does not let extensions redirect them.'),
-  h('h3', {}, 'Privacy'), p('LocalSwitch has no account, no tracking and no ads. Your rules stay in this browser. "Check server" contacts only the target address you entered.'))];
+  h('h3', {}, 'Privacy'), p('LocalSwitch has no account, no tracking and no ads. Your rules stay in this browser. "Check server" contacts only the target address you entered.'),
+  h('h3', {}, 'About'), p('Free software under the GPL-3.0 license. ', h('a', { href: 'https://github.com/corundex/local-switch', target: '_blank', rel: 'noopener' }, 'Source code'), ' · ', h('a', { href: 'https://github.com/corundex/local-switch/issues', target: '_blank', rel: 'noopener' }, 'Report a problem'), ' · ', h('a', { href: 'https://www.krakenhub.org/', target: '_blank', rel: 'noopener' }, 'Other tools')))];
 
 function searchView(text) {
   const q = text.toLowerCase();

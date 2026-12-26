@@ -15,7 +15,7 @@ Test your local code on the real site. LocalSwitch sends chosen API calls or sin
 - "Try an address" shows which rule matches and why a rule does not work. "Check server" tells you whether your local server is ready for CORS.
 - Imports ModHeader profiles.
 
-No account, no ads, no tracking. It asks for access only to the sites in your rules.
+No account, no ads, no tracking. Open source (GPL-3.0). It asks for access only to the sites in your rules.
 
 **Single purpose:** Redirect web requests and change their headers for testing web applications.
 
@@ -27,5 +27,5 @@ No account, no ads, no tracking. It asks for access only to the sites in your ru
 
 **Data use:** nothing is collected or sent to the developer.
 
-# Privacy policy (draft for krakenhub.org)
-LocalSwitch stores your rules, headers and shared values only in your browser (`chrome.storage.local`, not encrypted). Nothing is sent to us or anyone else, and there are no analytics. Your rules change requests that your browser makes: redirected requests and headers go to the addresses you enter. "Check server" sends one OPTIONS request to the target address you entered. An export is a file on your computer; tokens and shared values are left out unless you include them. Removing the extension deletes its data.
+# Privacy policy
+See `PRIVACY.md`.
