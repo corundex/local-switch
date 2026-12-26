@@ -129,7 +129,7 @@ function ruleCard(group, rule) {
       rule.headers.map((x) => headerLine(rule, x)),
       h('div', { class: 'row' }, h('span', { style: 'width:32px' }), h('button', { onclick: () => {
         rule.headers.push(newHeader()); changed({ redraw: true });
-        document.querySelector(`[data-rule="${rule.id}"] .line.header:last-of-type input[list]`)?.focus();
+        [...document.querySelectorAll(`[data-rule="${rule.id}"] input[list]`)].at(-1)?.focus();
       } }, '+ Header'))),
     h('div', { class: 'notes', 'data-notes': rule.id }));
   dragTarget(card, 'rule', rule, (d) => {

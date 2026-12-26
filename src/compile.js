@@ -170,7 +170,7 @@ export function compile(state, { all = false } = {}) {
       if (on && source && !pages.length && !LOOPBACK.includes(source.host)) {
         tell('info', 'no-pages', `Works for pages on ${source.host}. If the page that calls this address is on another site, add it under "Only on these pages".`);
       }
-      if (redirecting && target && source && target.origin !== source.origin
+      if (redirecting && target && source && target.origin !== source.origin && !/\.(m?js|css|map|json|png|jpe?g|svg|webp|gif|woff2?)$/i.test(to)
         && !rule.headers.some((h) => h.enabled && h.on === 'request' && h.name.trim().toLowerCase() === 'authorization')) {
         tell('info', 'authorization', "Chrome removes the page's own Authorization header when it redirects to another site. If your server needs it, add it here.");
       }

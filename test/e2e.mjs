@@ -175,7 +175,7 @@ await check('switching projects: "Only this" in the popup', async () => {
   await s.setState(two);
   const popup = await s.context.newPage();
   popup.on('pageerror', (e) => s.errors.push('popup: ' + e.message));
-  await popup.setViewportSize({ width: 340, height: 420 });
+  await popup.setViewportSize({ width: 340, height: 200 });
   await popup.goto(`chrome-extension://${s.id}/src/popup.html`);
   if (shots) await popup.screenshot({ path: shots + '/popup-light.png' });
   await s.settle(() => popup.locator('.group').nth(1).getByRole('button', { name: 'Only this' }).click());
