@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LocalSwitch</title>
+  <link rel="icon" href="../icons/32.png">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <aside>
+    <header class="row"><img src="../icons/48.png" alt="" width="26" height="26"><h1 class="grow">LocalSwitch</h1><span id="main"></span></header>
+    <input id="search" type="search" placeholder="Search rules and headers" aria-label="Search rules and headers">
+    <nav id="groups" aria-label="Groups"></nav>
+    <button id="add-group">+ New group</button>
+    <nav class="bottom">
+      <button id="open-values" class="quiet">Shared values</button>
+      <button id="open-io" class="quiet">Import and export</button>
+      <button id="open-help" class="quiet">Help</button>
+    </nav>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+  <div id="toast" role="status" hidden></div>
+  <datalist id="request-headers">
+    <option>Authorization</option><option>Cookie</option><option>Content-Type</option><option>Accept</option><option>Accept-Language</option>
+    <option>Origin</option><option>Referer</option><option>User-Agent</option><option>Cache-Control</option><option>X-Api-Key</option>
+    <option>X-Forwarded-For</option><option>X-Forwarded-Host</option><option>X-Forwarded-Proto</option><option>X-Request-Id</option><option>X-User-Id</option>
+  </datalist>
+  <datalist id="response-headers">
+    <option>Access-Control-Allow-Origin</option><option>Access-Control-Allow-Headers</option><option>Access-Control-Allow-Credentials</option>
+    <option>Cache-Control</option><option>Content-Security-Policy</option><option>Content-Type</option><option>Set-Cookie</option><option>X-Frame-Options</option>
+  </datalist>
+  <script type="module" src="editor.js"></script>
+</body>
+</html>

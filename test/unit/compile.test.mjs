@@ -75,13 +75,13 @@ test('pages limit every rule, and opening the page itself still works', () => {
   assert.ok(!sub.condition.resourceTypes.includes('main_frame'));
   assert.deepEqual(main.condition.requestDomains, ['app.prod.com']);
   assert.ok(c.origins.includes('*://app.prod.com/*'));
-  for (const r of c.rules) assert.ok(r.condition.initiatorDomains || r.condition.requestDomains, 'every rule is limited');
+  for (const r of c.rules) assert.ok(r.condition.initiatorDomains || r.condition.requestDomains || r.condition.requestMethods?.join() === 'options', 'every rule is limited, except the answer to OPTIONS');
 });
 
 test('CORS: page address for the same site, "null" for others, and own headers win', () => {
   const values = (c) => c.rules.flatMap((r) => r.action.responseHeaders || []).filter((h) => h.header === 'access-control-allow-origin').map((h) => h.value);
   assert.deepEqual(values(compile(make({ url: API, redirect: { enabled: true, to: LOCAL } }))), ['https://prod.com', 'null']);
-  assert.deepEqual(values(compile(make({ url: 'https://api.com/', redirect: { enabled: true, to: LOCAL } }, { pages: ['prod.com'] }))), ['null']);
+  assert.deepEqual(values(compile(make({ url: 'https://api.com/', redirect: { enabled: true, to: LOCAL } }, { pages: ['prod.com'] }))), ['null', 'null']);
   assert.deepEqual(values(compile(make({ url: API, cors: false, redirect: { enabled: true, to: LOCAL } }))), []);
 });
 

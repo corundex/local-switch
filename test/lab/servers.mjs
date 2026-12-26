@@ -7,6 +7,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
+// Each test part runs on its own ports.
+export const PROD_PORT = Number(process.env.LAB_PROD_PORT || 8443);
+export const LOCAL_PORT = Number(process.env.LAB_LOCAL_PORT || 4010);
+
 const TMP = path.resolve(import.meta.dirname, '../.tmp');
 
 function certificate() {
@@ -26,7 +30,7 @@ const sri = 'sha256-' + crypto.createHash('sha256').update(PROD_JS).digest('base
 
 const pages = {
   '/': { csp: null, script: '<script src="/static/app.js"></script>' },
-  '/csp': { csp: "script-src 'self'; connect-src 'self' https://api.prod.test:8443", script: '<script src="/static/app.js"></script>' },
+  '/csp': { csp: `script-src 'self'; connect-src 'self' https://api.prod.test:${PROD_PORT}`, script: '<script src="/static/app.js"></script>' },
   '/sri': { csp: null, script: `<script src="/static/app.js" integrity="${sri}" crossorigin></script>` },
 };
 
@@ -72,7 +76,7 @@ export async function startServers() {
     json(res, 200, cors, { from: 'local', method: req.method, url: req.url, headers: req.headers });
   });
 
-  await new Promise((ok, no) => prod.on('error', no).listen(8443, '127.0.0.1', ok));
-  await new Promise((ok, no) => local.on('error', no).listen(4010, '127.0.0.1', ok));
+  await new Promise((ok, no) => prod.on('error', no).listen(PROD_PORT, '127.0.0.1', ok));
+  await new Promise((ok, no) => local.on('error', no).listen(LOCAL_PORT, '127.0.0.1', ok));
   return { log, clear: () => { log.length = 0; }, stop: () => { prod.close(); local.close(); prod.closeAllConnections(); local.closeAllConnections(); } };
 }

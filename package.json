@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/unit/*.test.mjs",
-    "e2e": "node test/e2e.mjs",
+    "e2e": "node test/run-e2e.mjs",
     "zip": "node tools/zip.mjs"
   },
   "devDependencies": {

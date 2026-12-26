@@ -218,8 +218,12 @@ export function compile(state, { all = false } = {}) {
         const page = source ? source.origin.replace(/^ws/, 'http') : null;
         if (same) add({ priority: HEADERS + rank - 1, action: cors(page), condition: { ...condition, initiatorDomains: [source.host], ...(deeper.length && { excludedInitiatorDomains: deeper }) } }, owner);
         const others = pages.filter((p) => p !== source?.host);
-        if (!pages.length) add({ priority: HEADERS + rank - 2, action: cors('null'), condition: { ...condition, excludedInitiatorDomains: LOOPBACK.includes(target.host) ? ['localhost', '127.0.0.1'] : [target.host] } }, owner);
-        else if (others.length) add({ priority: HEADERS + rank - 2, action: cors('null'), condition: { ...condition, initiatorDomains: others } }, owner);
+        if (!pages.length) add({ priority: HEADERS + rank - 2, action: cors('null'), condition: { ...condition, excludedInitiatorDomains: [...new Set([target.host, 'localhost', '127.0.0.1'])] } }, owner);
+        else if (others.length) {
+          add({ priority: HEADERS + rank - 2, action: cors('null'), condition: { ...condition, initiatorDomains: others } }, owner);
+          // The OPTIONS request after a redirect from another site carries no page name, so it cannot be limited to the pages.
+          add({ priority: HEADERS + rank - 3, action: cors('null'), condition: { ...condition, requestMethods: ['options'], excludedInitiatorDomains: [...new Set([target.host, 'localhost', '127.0.0.1'])] } }, owner);
+        }
       }
     }
     if (groupOn && group.rules.some((r) => r.enabled)) for (const p of pages) need(p);
