@@ -1,0 +1,14 @@
+body { width: 340px; }
+header, footer { padding: 10px 12px; background: var(--panel); }
+header { border-bottom: 1px solid var(--line); } footer { border-top: 1px solid var(--line); }
+main { max-height: 420px; overflow: auto; }
+.group { padding: 8px 12px; border-bottom: 1px solid var(--line); min-height: 44px; }
+.group.off .name { color: var(--muted); }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.group button { font-size: 12px; padding: 2px 8px; }
+.group:not(:hover, :focus-within) .only { opacity: .55; }
+.notice { margin: 10px 12px; display: grid; gap: 8px; }
+.empty { padding: 18px 16px; display: grid; gap: 6px; }
+body.paused .group { opacity: .5; }
+.hit { color: var(--accent); }
+.bad { color: var(--error); }
