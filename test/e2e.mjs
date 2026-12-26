@@ -183,6 +183,10 @@ await check('switching projects: "Only this" in the popup', async () => {
   await s.settle(() => popup.locator('#main input').click());
   assert.equal((await s.visit(undefined, [PROD + '/api/me', {}])).from, 'prod');
   assert.equal((await s.status()).count, 0);
+  await s.setState(st([rule(PROD + '/api/', LOCAL + '/open/new/')], { name: 'Changed elsewhere' }));
+  await popup.getByText('Changed elsewhere').waitFor();
+  await s.settle(() => popup.locator('.group input').first().click());
+  assert.equal(await s.worker.evaluate(async () => (await chrome.storage.local.get('state')).state.groups[0].name), 'Changed elsewhere');
   await popup.close();
 });
 await check('import ModHeader through the page', async () => {

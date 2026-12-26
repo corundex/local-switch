@@ -20,7 +20,8 @@ async function hits() {
   } catch { return {}; }
 }
 
-async function change(fn) { fn(state); await save(state); await render(); }
+// Read the newest rules first: the editor may have changed them while this popup is open.
+async function change(fn) { state = await load(); fn(state); await save(state); await render(); }
 
 async function render() {
   const all = compile(state);
@@ -45,7 +46,7 @@ async function render() {
       : g.enabled && count[g.id] ? h('span', { class: 'muted hit' }, `Used ${plural(count[g.id], 'time')} on this page`)
       : h('span', { class: 'muted' }, `${on} of ${plural(g.rules.length, 'rule')} on`);
     parts.push(h('div', { class: `group row${g.enabled ? '' : ' off'}` },
-      toggle(g.enabled, g.name, (v) => change(() => { g.enabled = v; if (v) state.enabled = true; })),
+      toggle(g.enabled, g.name, (v) => change((s) => { const now = s.groups.find((x) => x.id === g.id); if (now) now.enabled = v; if (v) s.enabled = true; })),
       h('div', { class: 'grow', style: 'min-width:0' }, h('div', { class: 'name', title: g.name }, g.name), info),
       state.groups.length > 1 && h('button', { class: 'only', title: 'Turn this group on and all others off', onclick: () => change((s) => onlyGroup(s, g.id)) }, 'Only this')));
   }
@@ -55,5 +56,5 @@ async function render() {
 document.getElementById('edit').onclick = () => { chrome.runtime.openOptionsPage(); window.close(); };
 document.getElementById('reload').onclick = () => { if (tab) chrome.tabs.reload(tab.id, { bypassCache: true }); window.close(); };
 document.getElementById('reload').disabled = !pageSite;
-chrome.storage.session.onChanged.addListener(() => render());
+chrome.storage.session.onChanged.addListener(async () => { state = await load(); render(); });
 render();
