@@ -2,7 +2,7 @@
 
 # LocalSwitch
 
-**Switch a website between production and your local server in one click.** A Chrome extension for web developers: redirect API calls or single scripts to localhost, and set the headers your server expects.
+**Switch a website between production and your local server in one click.** A Chrome extension for web developers ([Chrome Web Store](https://chromewebstore.google.com/detail/lebkkigmkdceeocdefbaompcjndcmlfb)): redirect API calls or single scripts to localhost, and set the headers your server expects.
 
 ![The rule editor: a project group with an API rule, two headers and a script rule](docs/images/editor.png)
 
@@ -23,7 +23,9 @@
 - Search, drag and drop, undo, light and dark theme
 
 ## Install
-Not in the Chrome Web Store yet.
+**[Add LocalSwitch from the Chrome Web Store](https://chromewebstore.google.com/detail/lebkkigmkdceeocdefbaompcjndcmlfb)**. Updates arrive on their own.
+
+Or run it from the source:
 1. Download this repository (**Code**, **Download ZIP**) and unpack it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder. The rule editor opens.
