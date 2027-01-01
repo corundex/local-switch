@@ -1,6 +1,6 @@
 # Chrome Web Store: what to enter
 
-Upload: `dist/localswitch-1.0.0.zip` (`npm run zip`). Name, short description and icon come from the package.
+Upload: `dist/localswitch-1.0.1.zip` (`npm run zip`). Name, short description and icon come from the package.
 
 ## Store listing tab
 - **Category:** Developer Tools
